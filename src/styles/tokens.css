@@ -1,0 +1,71 @@
+/*
+ * [B] Design tokens. Variable NAMES are a frozen contract (docs/CONTRACTS.md §7);
+ * VALUES are placeholders for Matt to tune. Panels and sections must use only
+ * these variables for colour, never raw hex values.
+ */
+:root {
+  color-scheme: light;
+
+  /* The four story colours: same meaning everywhere */
+  --color-user: #2563eb;
+  --color-reasoning: #7c3aed;
+  --color-tool-call: #b45309;
+  --color-tool-result: #047857;
+
+  /* Context-meter-only categories */
+  --color-system: #64748b;
+  --color-instructions: #0e7490;
+  --color-agent: #be185d;
+
+  /* Surfaces and text */
+  --bg: #fbfaf7;
+  --surface: #ffffff;
+  --surface-code: #f3f4f6;
+  --text: #1c1917;
+  --text-muted: #57534e;
+  --border: #e7e5e4;
+  --diff-add-bg: #dcfce7;
+  --diff-del-bg: #fee2e2;
+
+  /* Type and motion */
+  --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'Cascadia Code', 'SF Mono', Menlo, Consolas, monospace;
+  --motion-duration: 200ms;
+
+  /* Shape and spacing */
+  --radius: 8px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+
+  --color-user: #60a5fa;
+  --color-reasoning: #a78bfa;
+  --color-tool-call: #fbbf24;
+  --color-tool-result: #34d399;
+
+  --color-system: #94a3b8;
+  --color-instructions: #22d3ee;
+  --color-agent: #f472b6;
+
+  --bg: #14120f;
+  --surface: #1c1a17;
+  --surface-code: #26231f;
+  --text: #f5f5f4;
+  --text-muted: #a8a29e;
+  --border: #3a3631;
+  --diff-add-bg: #14532d;
+  --diff-del-bg: #7f1d1d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-duration: 0ms;
+  }
+}

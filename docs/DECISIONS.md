@@ -11,3 +11,10 @@ Append only. Prefix with [A] (Alex), [B] (Matt) or [both]. Proposed entries beco
 - **[both] Context meter at true scale plus a "what's in it" mix bar (proposed, Q2).** Avoids a misleading fake window.
 - **[both] React + TypeScript (proposed, Q3).** Typed component props give the two tracks a clean seam.
 - **[both] Branches are side trips that return to their anchor (proposed, Q4).**
+
+## 2026-12-17 · Project skeleton (B1, set up by Alex's Claude session because Matt was away)
+
+- **[B] Scaffold from the current official `create-vite` react-ts template:** Vite 8, React 19, TypeScript 7 (strict). Matt to review and own from here.
+- **[B] oxlint instead of ESLint.** SPEC-B said ESLint, but the current Vite template ships oxlint, and typescript-eslint doesn't yet cover TypeScript 7. Matt can switch back if he prefers.
+- **[B] Vitest with jsdom and Testing Library**, one smoke test. `base` is set to `/how-an-agent-thinks/` for GitHub Pages.
+- **[B] `tokens.css` contains every frozen variable name from CONTRACTS.md §7** with placeholder light and dark values. `src/engine/types.ts` and the Pages workflow are not written yet; they are still Matt's.
