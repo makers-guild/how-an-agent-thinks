@@ -26,3 +26,10 @@ Append only. Prefix with [A] (Alex), [B] (Matt) or [both]. Proposed entries beco
 - **[A] Panels are built around `StepWorkspace({ step })`** until `src/engine/types.ts` exists; `WorkspacePanel({ view })` will be a one-line wrapper (`view.current`).
 - **[A] `{term:id|shown text}` marker form added** alongside `{term:id}` (CONTRACTS.md §6), so a term can be shown as "tools" or "agent's" while linking to one glossary entry. Purely additive; `{term:id}` still works.
 - **[A] `<Term>` uses the tooltip pattern**: a button with `aria-describedby` pointing to the definition. It opens on hover, focus or tap, closes on blur, mouse-leave or Escape, and is drawn in a portal so scrolling panels never clip it. Its Escape handler stops propagation so it won't also exit a What-if branch.
+
+## 2026-12-19 · Phase 0 (Track B)
+
+- **[B] Reviewed and accepted the B1 scaffold as is**, including oxlint in place of ESLint. `npm ci`, build, test, lint and format check all pass. Fonts are system stacks, so there are no runtime network requests.
+- **[B] `src/engine/types.ts` written to CONTRACTS.md §3**, with one change in form: `resolveView` is exported as a type (`ResolveView`) rather than `export declare function`. A declared function has no implementation, so importing it would give `undefined` at runtime. The real function lives in `src/engine/playback.ts` with the same signature.
+- **[B] Open contract question for Alex:** CONTRACTS.md §1 says `playback.ts` exports `resolveSequence()`, but §3 names the function `resolveView()`. Track B follows §3. Suggest fixing §1 to match.
+- **[both] Contracts signed off; §1 corrected.** Alex confirmed `resolveView()` is right and changed nothing else. CONTRACTS.md §1 now says `resolveView()`, to match §3. Alex is already building against the contracts, so they are frozen from here.

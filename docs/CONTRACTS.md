@@ -18,7 +18,7 @@ src/
     trace.test.ts             [A]  data integrity tests
   engine/
     types.ts                  [B]  contract 3, frozen after Phase 0
-    playback.ts               [B]  reducer and resolveSequence()
+    playback.ts               [B]  reducer and resolveView()
     usePlayback.ts            [B]  React hook wrapping the reducer
     playback.test.ts          [B]
   shell/                      [B]  layout, ControlsBar, LoopDiagram, WhatIfToggle, LiveRegion, ThemeToggle
