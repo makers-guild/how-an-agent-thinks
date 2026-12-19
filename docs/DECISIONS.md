@@ -18,3 +18,10 @@ Append only. Prefix with [A] (Alex), [B] (Matt) or [both]. Proposed entries beco
 - **[B] oxlint instead of ESLint.** SPEC-B said ESLint, but the current Vite template ships oxlint, and typescript-eslint doesn't yet cover TypeScript 7. Matt can switch back if he prefers.
 - **[B] Vitest with jsdom and Testing Library**, one smoke test. `base` is set to `/how-an-agent-thinks/` for GitHub Pages.
 - **[B] `tokens.css` contains every frozen variable name from CONTRACTS.md §7** with placeholder light and dark values. `src/engine/types.ts` and the Pages workflow are not written yet; they are still Matt's.
+
+## 2026-12-19 · Phase 0 (Track B)
+
+- **[B] Reviewed and accepted the B1 scaffold as is**, including oxlint in place of ESLint. `npm ci`, build, test, lint and format check all pass. Fonts are system stacks, so there are no runtime network requests.
+- **[B] `src/engine/types.ts` written to CONTRACTS.md §3**, with one change in form: `resolveView` is exported as a type (`ResolveView`) rather than `export declare function`. A declared function has no implementation, so importing it would give `undefined` at runtime. The real function lives in `src/engine/playback.ts` with the same signature.
+- **[B] Open contract question for Alex:** CONTRACTS.md §1 says `playback.ts` exports `resolveSequence()`, but §3 names the function `resolveView()`. Track B follows §3. Suggest fixing §1 to match.
+- **[both] Contracts signed off; §1 corrected.** Alex confirmed `resolveView()` is right and changed nothing else. CONTRACTS.md §1 now says `resolveView()`, to match §3. Alex is already building against the contracts, so they are frozen from here.
