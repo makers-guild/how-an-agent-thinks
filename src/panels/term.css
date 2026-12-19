@@ -1,0 +1,53 @@
+/* [A] Term and its definition tip. Colours come only from tokens.css. */
+.term {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: none;
+  padding: 0;
+  margin: 0;
+  cursor: help;
+  text-decoration: underline dotted;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.term:hover,
+.term[data-open] {
+  text-decoration-style: solid;
+}
+.term:focus-visible {
+  outline: 2px solid var(--color-user);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+.term-tip {
+  position: fixed;
+  z-index: 1000;
+  max-width: 288px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 0.85rem;
+  font-style: normal;
+  line-height: 1.45;
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--text) 18%, transparent);
+  animation: term-in var(--motion-duration) ease-out;
+}
+.term-tip[hidden] {
+  display: none;
+}
+
+@keyframes term-in {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .term-tip {
+    animation: none;
+  }
+}

@@ -1,0 +1,102 @@
+/* [A] Conversation panel. Colours come only from tokens.css. */
+.conv {
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.conv-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.conv-empty {
+  margin: 0;
+  color: var(--text-muted);
+}
+
+.conv-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.conv-msg {
+  max-width: 90%;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  animation: conv-in var(--motion-duration) ease-out;
+}
+.conv-msg p {
+  margin: var(--space-1) 0 0;
+}
+
+.conv-user {
+  align-self: flex-end;
+  border-color: var(--color-user);
+  background: color-mix(in srgb, var(--color-user) 10%, var(--surface));
+}
+.conv-agent {
+  align-self: flex-start;
+  border-left: 4px solid var(--color-agent);
+}
+
+.conv-who {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.conv-user .conv-who {
+  color: var(--color-user);
+}
+.conv-agent .conv-who {
+  color: var(--color-agent);
+}
+
+.conv-working {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}
+.conv-dot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-tool-call);
+  animation: conv-pulse 1.2s ease-in-out infinite;
+}
+
+@keyframes conv-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes conv-pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .conv-msg,
+  .conv-dot {
+    animation: none;
+  }
+}
