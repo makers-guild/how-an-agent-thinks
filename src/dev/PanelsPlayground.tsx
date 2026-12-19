@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Conversation } from '../panels/conversation/Conversation'
 import { ContextMeterView } from '../panels/meter/ContextMeter'
 import { StepWorkspace } from '../panels/workspace/WorkspaceBlocks'
-import { ChatbotVsAgent } from '../sections/ChatbotVsAgent'
+import { ChatbotVsAgent, ExplainerSections } from '../sections'
 import { trace } from '../trace/trace'
 import type { Step, Trace } from '../trace/types'
 import { fixture } from './fixture'
@@ -32,7 +32,7 @@ export function PanelsPlayground() {
   const [index, setIndex] = useState(0)
   const [width, setWidth] = useState<'360' | '768' | '1280'>('1280')
   const [dark, setDark] = useState(false)
-  const [view, setView] = useState<'panels' | 'comparison'>('panels')
+  const [view, setView] = useState<'panels' | 'comparison' | 'sections'>('panels')
 
   const t = source === 'trace' ? trace : fixture
   const steps = useMemo(() => stepsFor(t, track), [t, track])
@@ -55,6 +55,7 @@ export function PanelsPlayground() {
           <select value={view} onChange={(e) => setView(e.target.value as typeof view)}>
             <option value="panels">Panels</option>
             <option value="comparison">Chatbot vs agent</option>
+            <option value="sections">Sections below</option>
           </select>
         </label>
         <label>
@@ -117,7 +118,11 @@ export function PanelsPlayground() {
         </label>
       </header>
 
-      {view === 'comparison' ? (
+      {view === 'sections' ? (
+        <div className="pg-section" style={{ width: `${width}px` }}>
+          <ExplainerSections />
+        </div>
+      ) : view === 'comparison' ? (
         <div className="pg-section" style={{ width: `${width}px` }}>
           <ChatbotVsAgent trace={t} />
         </div>
