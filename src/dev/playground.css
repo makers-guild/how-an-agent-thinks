@@ -1,0 +1,43 @@
+/* [A] Dev-only playground chrome. */
+.pg {
+  padding: var(--space-3);
+}
+.pg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+.pg-meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.pg-frame {
+  max-width: 100%;
+  outline: 1px dashed var(--border);
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+  gap: var(--space-3);
+}
+.pg-stacked {
+  grid-template-columns: 1fr;
+}
+.pg-stacked .pg-conv,
+.pg-stacked .pg-meter {
+  height: auto;
+  max-height: 50vh;
+}
+.pg-panel {
+  height: 70vh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}
+.pg-section {
+  max-width: 100%;
+  margin-top: var(--space-4);
+  outline: 1px dashed var(--border);
+}
