@@ -18,14 +18,16 @@
   max-width: 100%;
   outline: 1px dashed var(--border);
   display: grid;
-  grid-template-columns: 1fr 2fr;
+  grid-template-columns: 1fr 2fr 1fr;
   gap: var(--space-3);
 }
 .pg-stacked {
   grid-template-columns: 1fr;
 }
-.pg-stacked .pg-conv {
-  height: 35vh;
+.pg-stacked .pg-conv,
+.pg-stacked .pg-meter {
+  height: auto;
+  max-height: 50vh;
 }
 .pg-panel {
   height: 70vh;

@@ -2,6 +2,7 @@
 // Opened at /how-an-agent-thinks/playground.html by `npm run dev`. Not in the production build.
 import { useEffect, useMemo, useState } from 'react'
 import { Conversation } from '../panels/conversation/Conversation'
+import { ContextMeterView } from '../panels/meter/ContextMeter'
 import { StepWorkspace } from '../panels/workspace/WorkspaceBlocks'
 import { trace } from '../trace/trace'
 import type { Step, Trace } from '../trace/types'
@@ -122,7 +123,9 @@ export function PanelsPlayground() {
         <div className="pg-panel" aria-label="Agent's workspace">
           <StepWorkspace step={step} />
         </div>
-        {/* Context meter is added here in A6. */}
+        <div className="pg-panel pg-meter">
+          <ContextMeterView history={history} windowSize={t.contextWindowTokens} />
+        </div>
       </div>
     </div>
   )
