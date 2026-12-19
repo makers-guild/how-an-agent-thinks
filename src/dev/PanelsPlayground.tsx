@@ -1,6 +1,7 @@
 // [A] Dev-only page for building panels without the engine (CONTRACTS.md §1, A11).
 // Opened at /how-an-agent-thinks/playground.html by `npm run dev`. Not in the production build.
 import { useEffect, useMemo, useState } from 'react'
+import { Conversation } from '../panels/conversation/Conversation'
 import { StepWorkspace } from '../panels/workspace/WorkspaceBlocks'
 import { trace } from '../trace/trace'
 import type { Step, Trace } from '../trace/types'
@@ -13,6 +14,16 @@ function stepsFor(t: Trace, track: Track): Step[] {
   return t.branches.find((b) => b.id === track)?.steps ?? []
 }
 
+/** Stand-in for the engine: what the reader has seen up to this step. */
+function historyFor(t: Trace, track: Track, index: number): Step[] {
+  if (track === 'main') return t.steps.slice(0, index + 1)
+  const b = t.branches.find((x) => x.id === track)
+  if (!b) return []
+  const anchor = t.steps.findIndex((s) => s.id === b.anchorStepId)
+  const cut = b.replacesFrom === 'anchor' ? anchor : anchor + 1
+  return [...t.steps.slice(0, cut), ...b.steps.slice(0, index + 1)]
+}
+
 export function PanelsPlayground() {
   const [source, setSource] = useState<'trace' | 'fixture'>('trace')
   const [track, setTrack] = useState<Track>('main')
@@ -22,7 +33,9 @@ export function PanelsPlayground() {
 
   const t = source === 'trace' ? trace : fixture
   const steps = useMemo(() => stepsFor(t, track), [t, track])
-  const step = steps[Math.min(index, steps.length - 1)]
+  const at = Math.min(index, steps.length - 1)
+  const step = steps[at]
+  const history = historyFor(t, track, at)
 
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
@@ -99,11 +112,17 @@ export function PanelsPlayground() {
         <em>{step.srSummary}</em>
       </p>
 
-      <div className="pg-frame" style={{ width: `${width}px` }}>
+      <div
+        className={width === '360' ? 'pg-frame pg-stacked' : 'pg-frame'}
+        style={{ width: `${width}px` }}
+      >
+        <div className="pg-panel pg-conv">
+          <Conversation history={history} />
+        </div>
         <div className="pg-panel" aria-label="Agent's workspace">
           <StepWorkspace step={step} />
         </div>
-        {/* Conversation panel and context meter are added here in A5 and A6. */}
+        {/* Context meter is added here in A6. */}
       </div>
     </div>
   )
