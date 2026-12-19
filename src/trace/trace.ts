@@ -92,7 +92,7 @@ export const trace: Trace = {
       workspace: [
         {
           kind: 'caption',
-          text: "Your message is added to the agent's context window. So are its own instructions and the list of tools it is allowed to use.",
+          text: "Your message is added to the {term:agent|agent's} {term:context-window}. So are its own instructions and the list of {term:tool|tools} it is allowed to use.",
         },
       ],
       contextAdded: [
@@ -108,7 +108,7 @@ export const trace: Trace = {
       workspace: [
         {
           kind: 'caption',
-          text: 'Claude Code loads this file automatically at the start of a session. It tells the agent how this project works, including which test command to use.',
+          text: 'Claude Code loads {term:claude-md} automatically at the start of a session. It tells the agent how this project works, including which test command to use.',
         },
         {
           kind: 'file',
@@ -150,7 +150,7 @@ export const trace: Trace = {
         { kind: 'toolCall', tool: 'Bash', input: 'npm run test:unit' },
         {
           kind: 'caption',
-          text: 'The agent asks to run a command. Depending on your settings, Claude Code may ask you to approve it first.',
+          text: 'This is a {term:tool-call}: the agent asks to run a command. Depending on your {term:permission|permission settings}, Claude Code may ask you to approve it first.',
         },
       ],
       contextAdded: [{ category: 'toolCall', label: 'Run unit tests', tokens: 40 }],
@@ -176,6 +176,10 @@ export const trace: Trace = {
             '',
             ' Tests  1 failed | 11 passed (12)',
           ],
+        },
+        {
+          kind: 'caption',
+          text: 'The output comes back as a {term:tool-result}. One {term:unit-test} fails: it expected £108 and got £110.',
         },
       ],
       contextAdded: [{ category: 'toolResult', label: 'Test output (1 failing)', tokens: 620 }],
@@ -210,6 +214,7 @@ export const trace: Trace = {
       title: 'Forms a hypothesis',
       stage: 'plan',
       workspace: [
+        { kind: 'caption', text: 'The agent forms a {term:hypothesis} about the cause.' },
         {
           kind: 'reasoning',
           text: "The discount comes off after VAT is added, and it's worked out from the pre-VAT price. So VAT is charged on the full £100: 120 − 10 = 110. CLAUDE.md says VAT is charged after the discount. Taking 10% off first gives 90 × 1.2 = 108, which matches the test.",
@@ -225,6 +230,10 @@ export const trace: Trace = {
       workspace: [
         { kind: 'toolCall', tool: 'Edit', input: 'src/basket/pricing.ts' },
         { kind: 'diff', path: 'src/basket/pricing.ts', diff: FIRST_FIX_DIFF },
+        {
+          kind: 'caption',
+          text: 'The change is shown as a {term:diff}: lines starting with − were removed, lines starting with + were added.',
+        },
         { kind: 'terminal', lines: ['Edited src/basket/pricing.ts'] },
       ],
       contextAdded: [
@@ -264,7 +273,7 @@ export const trace: Trace = {
         },
         {
           kind: 'caption',
-          text: 'The original test passes now, but the fix broke something else. This is why the agent checks.',
+          text: 'The original {term:unit-test|test} passes now, but the fix broke something else. This is why the agent checks.',
         },
       ],
       contextAdded: [{ category: 'toolResult', label: 'Test output (2 failing)', tokens: 700 }],
@@ -396,7 +405,7 @@ export const trace: Trace = {
           workspace: [
             {
               kind: 'caption',
-              text: "No CLAUDE.md this time. The agent only has the user's message and its general instructions.",
+              text: "No {term:claude-md} this time. The agent only has the user's message and its general instructions.",
             },
           ],
           contextAdded: [],
@@ -534,7 +543,7 @@ export const trace: Trace = {
           workspace: [
             {
               kind: 'narration',
-              text: "The next morning, the CI build fails: 'adds VAT when there is no discount (0%)', expected 120, got 100. Had it shipped, customers without a voucher would have paid no VAT.",
+              text: "The next morning, the {term:ci} build fails: 'adds VAT when there is no discount (0%)', expected 120, got 100. Had it shipped, customers without a voucher would have paid no VAT.",
             },
           ],
           contextAdded: [],

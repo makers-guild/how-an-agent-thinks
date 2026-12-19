@@ -3,6 +3,7 @@
 // becomes a one-line wrapper once src/engine/types.ts exists.
 import { useEffect, useRef } from 'react'
 import type { Step } from '../../trace/types'
+import { RichText } from '../text/RichText'
 import { messagesFrom } from './messages'
 import './conversation.css'
 
@@ -36,7 +37,9 @@ export function Conversation({ history }: { history: Step[] }) {
           {messages.map((m) => (
             <li key={m.stepId} className={`conv-msg conv-${m.role}`}>
               <span className="conv-who">{m.role === 'user' ? 'You' : 'Agent'}</span>
-              <p>{m.text}</p>
+              <p>
+                <RichText text={m.text} />
+              </p>
             </li>
           ))}
         </ol>

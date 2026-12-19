@@ -1,5 +1,6 @@
 // [A] Renders the workspace content for one step. One component per block kind.
 import type { Step, WorkspaceBlock } from '../../trace/types'
+import { RichText } from '../text/RichText'
 import { parseDiff } from './diff'
 import { HighlightedLine } from './highlight'
 import type { Language } from './tokenize'
@@ -8,18 +9,26 @@ import './workspace.css'
 type Block<K extends WorkspaceBlock['kind']> = Extract<WorkspaceBlock, { kind: K }>
 
 function Caption({ block }: { block: Block<'caption'> }) {
-  return <p className="ws-caption">{block.text}</p>
+  return (
+    <p className="ws-caption">
+      <RichText text={block.text} />
+    </p>
+  )
 }
 
 function Reasoning({ block }: { block: Block<'reasoning'> }) {
   return (
     <section className="ws-card ws-reasoning" aria-label="Agent's reasoning">
       <h3 className="ws-label">Reasoning</h3>
-      <p>{block.text}</p>
+      <p>
+        <RichText text={block.text} />
+      </p>
       {block.bullets && (
         <ul>
           {block.bullets.map((b) => (
-            <li key={b}>{b}</li>
+            <li key={b}>
+              <RichText text={b} />
+            </li>
           ))}
         </ul>
       )}
@@ -109,7 +118,9 @@ export function DiffView({ block }: { block: Block<'diff'> }) {
 function Narration({ block }: { block: Block<'narration'> }) {
   return (
     <aside className="ws-narration">
-      <p>{block.text}</p>
+      <p>
+        <RichText text={block.text} />
+      </p>
     </aside>
   )
 }

@@ -4,7 +4,8 @@
 import { useId, useState, type CSSProperties } from 'react'
 import { CONTEXT_CATEGORIES, computeContext } from '../../trace/context'
 import type { Step } from '../../trace/types'
-import { CATEGORY_INFO, formatTokens, percentOf } from './categories'
+import { RichText } from '../text/RichText'
+import { CATEGORY_INFO, METER_NOTE, formatTokens, percentOf } from './categories'
 import './meter.css'
 
 const colour = (v: string): CSSProperties => ({ ['--seg' as string]: `var(${v})` })
@@ -93,9 +94,7 @@ export function ContextMeterView({ history, windowSize }: { history: Step[]; win
       </div>
 
       <p className="meter-note">
-        An agent can only work with what fits in its context window: your messages, the files it
-        reads, and the output of every command it runs. When the window fills up, older details have
-        to be summarised or dropped. That's why focused tasks and clear instructions help.
+        <RichText text={METER_NOTE} />
       </p>
       <p className="meter-illustrative">Token figures are illustrative.</p>
     </div>
