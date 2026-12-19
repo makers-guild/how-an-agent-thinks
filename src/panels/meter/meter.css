@@ -10,11 +10,6 @@
   gap: var(--space-2);
 }
 
-.meter-title {
-  margin: 0;
-  font-size: 1.05rem;
-}
-
 .meter-figure {
   margin: 0;
   font-variant-numeric: tabular-nums;

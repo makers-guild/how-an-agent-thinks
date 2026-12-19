@@ -22,8 +22,6 @@ export function ContextMeterView({ history, windowSize }: { history: Step[]; win
 
   return (
     <div className="meter" onKeyDown={(e) => e.key === 'Escape' && setOpen(false)}>
-      <h2 className="meter-title">Context window</h2>
-
       <p className="meter-figure">
         <strong>{formatTokens(snap.total)}</strong> of {formatTokens(windowSize)} tokens (
         {percentOf(snap.total, windowSize)})

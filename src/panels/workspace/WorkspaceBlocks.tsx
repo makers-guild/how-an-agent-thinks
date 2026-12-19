@@ -19,7 +19,7 @@ function Caption({ block }: { block: Block<'caption'> }) {
 function Reasoning({ block }: { block: Block<'reasoning'> }) {
   return (
     <section className="ws-card ws-reasoning" aria-label="Agent's reasoning">
-      <h3 className="ws-label">Reasoning</h3>
+      <h4 className="ws-label">Reasoning</h4>
       <p>
         <RichText text={block.text} />
       </p>
@@ -39,9 +39,9 @@ function Reasoning({ block }: { block: Block<'reasoning'> }) {
 function ToolCall({ block }: { block: Block<'toolCall'> }) {
   return (
     <section className="ws-card ws-toolcall" aria-label={`Tool call: ${block.tool}`}>
-      <h3 className="ws-label">
+      <h4 className="ws-label">
         Tool call <span className="ws-badge">{block.tool}</span>
-      </h3>
+      </h4>
       <code className="ws-toolcall-input">{block.input}</code>
     </section>
   )
@@ -50,7 +50,7 @@ function ToolCall({ block }: { block: Block<'toolCall'> }) {
 function Terminal({ block }: { block: Block<'terminal'> }) {
   return (
     <section className="ws-card ws-result" aria-label="Tool result">
-      <h3 className="ws-label">Result</h3>
+      <h4 className="ws-label">Result</h4>
       <pre className="ws-code ws-terminal" tabIndex={0} aria-label="Terminal output">
         {block.lines.join('\n')}
       </pre>
@@ -63,9 +63,9 @@ function FileView({ block }: { block: Block<'file'> }) {
   const lines = block.code.split('\n')
   return (
     <section className="ws-card ws-result" aria-label={`File: ${block.path}`}>
-      <h3 className="ws-label">
+      <h4 className="ws-label">
         Result <span className="ws-path">{block.path}</span>
-      </h3>
+      </h4>
       <pre className="ws-code ws-file" tabIndex={0} aria-label={`Contents of ${block.path}`}>
         <span className="ws-lines">
           {lines.map((line, i) => {
@@ -90,9 +90,9 @@ function FileView({ block }: { block: Block<'file'> }) {
 export function DiffView({ block }: { block: Block<'diff'> }) {
   return (
     <section className="ws-card ws-toolcall" aria-label={`Changes to ${block.path}`}>
-      <h3 className="ws-label">
+      <h4 className="ws-label">
         Change <span className="ws-path">{block.path}</span>
-      </h3>
+      </h4>
       <pre className="ws-code ws-diff" tabIndex={0} aria-label={`Diff of ${block.path}`}>
         <span className="ws-lines">
           {parseDiff(block.diff).map((l, i) => (
@@ -148,7 +148,7 @@ export function WorkspaceBlockView({ block }: { block: WorkspaceBlock }) {
 export function StepWorkspace({ step }: { step: Step }) {
   return (
     <div className="ws">
-      <h2 className="ws-title">{step.title}</h2>
+      <h3 className="ws-title">{step.title}</h3>
       {step.workspace.map((block, i) => (
         <WorkspaceBlockView key={`${step.id}-${i}`} block={block} />
       ))}

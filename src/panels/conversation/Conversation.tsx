@@ -29,7 +29,6 @@ export function Conversation({ history }: { history: Step[] }) {
 
   return (
     <div className="conv" ref={scroller}>
-      <h2 className="conv-title">Conversation</h2>
       {messages.length === 0 ? (
         <p className="conv-empty">Your conversation with the agent appears here.</p>
       ) : (

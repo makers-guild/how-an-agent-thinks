@@ -62,3 +62,8 @@ Shell (B3 to B7):
 Delivery (B8):
 
 - **[B] One workflow, `.github/workflows/deploy.yml`:** lint, format check, test and build on every push and PR; upload and deploy to Pages only on `main`. Pages must be set to "GitHub Actions" in the repo settings once.
+
+## 2026-12-19 · Track A, ready for Phase 2
+
+- **[A] `src/panels/index.ts` exports `ConversationPanel({ view })`, `WorkspacePanel({ view })` and `ContextMeter({ view, windowSize })`** per CONTRACTS.md §5, plus `Term` (§6). Each is a one-line wrapper (`Panels.tsx`); tested against Track B's real `reducePlayback`/`resolveView`.
+- **[A] Panels no longer render their own titles**, since the shell gives each panel a visible h2. The workspace's step title is now an h3 and its block labels ("Reasoning", "Tool call", "Result", "Change") are h4, so the heading outline reads h1 → h2 panel → h3 step → h4 block.

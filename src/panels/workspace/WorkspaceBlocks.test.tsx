@@ -86,7 +86,7 @@ describe('tokenizeLine', () => {
 describe('StepWorkspace on the real trace', () => {
   it.each(allSteps.map((s) => [s.id, s] as const))('%s renders without errors', (_, step) => {
     const { unmount } = render(<StepWorkspace step={step} />)
-    expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(step.title)
+    expect(screen.getByRole('heading', { level: 3 })).toHaveTextContent(step.title)
     unmount()
   })
 })
