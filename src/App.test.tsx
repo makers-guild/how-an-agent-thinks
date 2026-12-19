@@ -1,11 +1,11 @@
 // [B] Shell integration tests: App driven through its real controls and keyboard.
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import App from './App'
-import { fixture } from './dev/fixture'
+import { trace as story } from './trace/trace'
 import type { Step, Trace } from './trace/types'
 
-// Phase 2 switches this to the real trace; the tests are written for any trace.
-const trace: Trace = fixture
+// The real story: every test runs over all main steps and both branches.
+const trace: Trace = story
 
 beforeEach(() => {
   window.history.replaceState(null, '', '/')
@@ -116,8 +116,10 @@ describe.each(trace.branches.map((b) => [b.id, b] as const))('branch %s', (_, br
     render(<App trace={trace} />)
     goToMain(anchor)
     enter()
-    if (branch.steps.length > 1) next()
-    for (let i = 0; i < branch.steps.length; i++) prev()
+    const stepped = branch.steps.length > 1
+    if (stepped) next()
+    // Back to the branch's first step, then once more to leave it.
+    for (let i = 0; i <= (stepped ? 1 : 0); i++) prev()
     expect(positionText()).toBe(`Step ${anchor + 1} of ${trace.steps.length}`)
   })
 
@@ -126,6 +128,26 @@ describe.each(trace.branches.map((b) => [b.id, b] as const))('branch %s', (_, br
     goToMain(anchor)
     enter()
     key('Escape')
+    expect(positionText()).toBe(`Step ${anchor + 1} of ${trace.steps.length}`)
+  })
+
+  it('Esc that closes an open term definition stays in the branch', () => {
+    const { container } = render(<App trace={trace} />)
+    goToMain(anchor)
+    enter()
+    // Step through the branch until a term is on screen.
+    let term = container.querySelector<HTMLButtonElement>('.panels button.term')
+    for (let i = 1; !term && i < branch.steps.length; i++) {
+      next()
+      term = container.querySelector<HTMLButtonElement>('.panels button.term')
+    }
+    if (!term) return // this branch shows no terms; nothing to check
+    const where = positionText()
+    fireEvent.focus(term)
+    fireEvent.keyDown(term, { key: 'Escape' })
+    expect(positionText()).toBe(where)
+    // With the definition closed, the next Esc leaves the branch as usual.
+    fireEvent.keyDown(term, { key: 'Escape' })
     expect(positionText()).toBe(`Step ${anchor + 1} of ${trace.steps.length}`)
   })
 
