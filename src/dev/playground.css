@@ -1,0 +1,29 @@
+/* [A] Dev-only playground chrome. */
+.pg {
+  padding: var(--space-3);
+}
+.pg-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  align-items: center;
+  padding-bottom: var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+.pg-meta {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.pg-frame {
+  max-width: 100%;
+  outline: 1px dashed var(--border);
+  display: grid;
+  gap: var(--space-3);
+}
+.pg-panel {
+  height: 70vh;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg);
+  overflow: hidden;
+}

@@ -18,3 +18,9 @@ Append only. Prefix with [A] (Alex), [B] (Matt) or [both]. Proposed entries beco
 - **[B] oxlint instead of ESLint.** SPEC-B said ESLint, but the current Vite template ships oxlint, and typescript-eslint doesn't yet cover TypeScript 7. Matt can switch back if he prefers.
 - **[B] Vitest with jsdom and Testing Library**, one smoke test. `base` is set to `/how-an-agent-thinks/` for GitHub Pages.
 - **[B] `tokens.css` contains every frozen variable name from CONTRACTS.md §7** with placeholder light and dark values. `src/engine/types.ts` and the Pages workflow are not written yet; they are still Matt's.
+
+## 2026-12-19 · Track A
+
+- **[A] Workspace syntax colouring is a ~60-line local tokenizer** (`src/panels/workspace/tokenize.ts`) instead of a library. It only has to colour short, known TS, JSON and Markdown snippets, works offline and adds nothing to the bundle.
+- **[A] The panel playground is its own dev page, `playground.html`**, rather than a `?playground` route in `App.tsx`. That means Track A doesn't need to touch Matt's `App.tsx`, and Vite leaves it out of the production build automatically. Matt can drop the `?playground` route from CONTRACTS.md §8 or keep it pointing here.
+- **[A] Panels are built around `StepWorkspace({ step })`** until `src/engine/types.ts` exists; `WorkspacePanel({ view })` will be a one-line wrapper (`view.current`).

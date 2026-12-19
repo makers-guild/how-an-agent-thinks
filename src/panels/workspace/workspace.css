@@ -1,0 +1,198 @@
+/* [A] Workspace panel. Colours come only from tokens.css. */
+.ws {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0; /* lets code blocks scroll inside, not the page */
+  height: 100%;
+  overflow-y: auto;
+  padding: var(--space-3);
+}
+
+.ws-title {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.ws-caption {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.ws-card {
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-left: 4px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-2) var(--space-3);
+  animation: ws-in var(--motion-duration) ease-out;
+}
+.ws-card p {
+  margin: var(--space-1) 0;
+}
+.ws-card ul {
+  margin: var(--space-1) 0;
+  padding-left: var(--space-5);
+}
+
+.ws-reasoning {
+  border-left-color: var(--color-reasoning);
+}
+.ws-toolcall {
+  border-left-color: var(--color-tool-call);
+}
+.ws-result {
+  border-left-color: var(--color-tool-result);
+}
+
+.ws-label {
+  margin: 0 0 var(--space-1);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  display: flex;
+  gap: var(--space-2);
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+.ws-reasoning .ws-label {
+  color: var(--color-reasoning);
+}
+.ws-toolcall .ws-label {
+  color: var(--color-tool-call);
+}
+.ws-result .ws-label {
+  color: var(--color-tool-result);
+}
+
+.ws-badge,
+.ws-path {
+  font-family: var(--font-mono);
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 500;
+  color: var(--text);
+}
+.ws-badge {
+  border: 1px solid var(--color-tool-call);
+  border-radius: 4px;
+  padding: 0 var(--space-1);
+}
+
+.ws-toolcall-input {
+  display: block;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 0.9rem;
+}
+
+/* Code blocks scroll horizontally inside themselves at any width. */
+.ws-code {
+  margin: 0;
+  max-width: 100%;
+  overflow-x: auto;
+  background: var(--surface-code);
+  border-radius: calc(var(--radius) / 2);
+  padding: var(--space-2);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  white-space: pre;
+}
+.ws-code:focus-visible {
+  outline: 2px solid var(--color-user);
+  outline-offset: 2px;
+}
+
+/* One column as wide as the longest line, so line backgrounds line up when scrolled. */
+.ws-lines {
+  display: inline-block;
+  min-width: 100%;
+}
+.ws-line {
+  display: block;
+}
+.ws-line-hl {
+  background: color-mix(in srgb, var(--color-tool-result) 15%, transparent);
+}
+.ws-lineno {
+  display: inline-block;
+  width: 2.5ch;
+  margin-right: var(--space-2);
+  text-align: right;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.ws-diff-add {
+  background: var(--diff-add-bg);
+}
+.ws-diff-del {
+  background: var(--diff-del-bg);
+}
+.ws-diff-sign {
+  display: inline-block;
+  width: 2ch;
+  color: var(--text-muted);
+  user-select: none;
+}
+
+.ws-narration {
+  border: 1px dashed var(--border);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+  font-style: italic;
+  background: var(--surface);
+}
+.ws-narration p {
+  margin: 0;
+}
+
+/* Syntax colours reuse story tokens so they work in both themes. */
+.tok-keyword {
+  color: var(--color-reasoning);
+}
+.tok-string {
+  color: var(--color-tool-result);
+}
+.tok-number {
+  color: var(--color-tool-call);
+}
+.tok-comment {
+  color: var(--text-muted);
+  font-style: italic;
+}
+.tok-heading {
+  font-weight: 700;
+}
+.tok-code {
+  color: var(--color-tool-call);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@keyframes ws-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ws-card {
+    animation: none;
+  }
+}
