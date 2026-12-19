@@ -1,0 +1,101 @@
+/* [A] Sections below and after the explainer. Colours come only from tokens.css. */
+
+/* ---- Chatbot vs agent ---- */
+.cva {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+.cva h2 {
+  margin: 0;
+}
+.cva-request {
+  margin: 0;
+  color: var(--text-muted);
+}
+.cva-request q {
+  color: var(--text);
+}
+
+.cva-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+@media (max-width: 720px) {
+  .cva-columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+.cva-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-top: 4px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.cva-chatbot {
+  border-top-color: var(--text-muted);
+}
+.cva-agent {
+  border-top-color: var(--color-tool-result);
+}
+.cva-col h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+.cva-sub {
+  margin: 0;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+.cva-answer pre {
+  margin: 0 0 var(--space-2);
+}
+.cva-answer p {
+  margin: 0 0 var(--space-2);
+}
+
+.cva-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+.cva-table th,
+.cva-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+.cva-table thead th {
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.cva-table tbody th {
+  font-weight: 600;
+  width: 30%;
+}
+@media (max-width: 480px) {
+  .cva-table {
+    font-size: 0.85rem;
+  }
+  .cva-table th,
+  .cva-table td {
+    padding: var(--space-1);
+  }
+}
+
+.cva-fair {
+  margin: 0;
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--text-muted);
+}

@@ -36,3 +36,8 @@
   background: var(--bg);
   overflow: hidden;
 }
+.pg-section {
+  max-width: 100%;
+  margin-top: var(--space-4);
+  outline: 1px dashed var(--border);
+}

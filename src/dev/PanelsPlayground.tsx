@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Conversation } from '../panels/conversation/Conversation'
 import { ContextMeterView } from '../panels/meter/ContextMeter'
 import { StepWorkspace } from '../panels/workspace/WorkspaceBlocks'
+import { ChatbotVsAgent } from '../sections/ChatbotVsAgent'
 import { trace } from '../trace/trace'
 import type { Step, Trace } from '../trace/types'
 import { fixture } from './fixture'
@@ -31,6 +32,7 @@ export function PanelsPlayground() {
   const [index, setIndex] = useState(0)
   const [width, setWidth] = useState<'360' | '768' | '1280'>('1280')
   const [dark, setDark] = useState(false)
+  const [view, setView] = useState<'panels' | 'comparison'>('panels')
 
   const t = source === 'trace' ? trace : fixture
   const steps = useMemo(() => stepsFor(t, track), [t, track])
@@ -48,6 +50,13 @@ export function PanelsPlayground() {
     <div className="pg">
       <header className="pg-bar">
         <strong>Panels playground</strong>
+        <label>
+          View{' '}
+          <select value={view} onChange={(e) => setView(e.target.value as typeof view)}>
+            <option value="panels">Panels</option>
+            <option value="comparison">Chatbot vs agent</option>
+          </select>
+        </label>
         <label>
           Data{' '}
           <select
@@ -108,25 +117,33 @@ export function PanelsPlayground() {
         </label>
       </header>
 
-      <p className="pg-meta">
-        <code>{step.id}</code> · stage: <strong>{step.stage}</strong> · screen reader:{' '}
-        <em>{step.srSummary}</em>
-      </p>
+      {view === 'comparison' ? (
+        <div className="pg-section" style={{ width: `${width}px` }}>
+          <ChatbotVsAgent trace={t} />
+        </div>
+      ) : (
+        <>
+          <p className="pg-meta">
+            <code>{step.id}</code> · stage: <strong>{step.stage}</strong> · screen reader:{' '}
+            <em>{step.srSummary}</em>
+          </p>
 
-      <div
-        className={width === '360' ? 'pg-frame pg-stacked' : 'pg-frame'}
-        style={{ width: `${width}px` }}
-      >
-        <div className="pg-panel pg-conv">
-          <Conversation history={history} />
-        </div>
-        <div className="pg-panel" aria-label="Agent's workspace">
-          <StepWorkspace step={step} />
-        </div>
-        <div className="pg-panel pg-meter">
-          <ContextMeterView history={history} windowSize={t.contextWindowTokens} />
-        </div>
-      </div>
+          <div
+            className={width === '360' ? 'pg-frame pg-stacked' : 'pg-frame'}
+            style={{ width: `${width}px` }}
+          >
+            <div className="pg-panel pg-conv">
+              <Conversation history={history} />
+            </div>
+            <div className="pg-panel" aria-label="Agent's workspace">
+              <StepWorkspace step={step} />
+            </div>
+            <div className="pg-panel pg-meter">
+              <ContextMeterView history={history} windowSize={t.contextWindowTokens} />
+            </div>
+          </div>
+        </>
+      )}
     </div>
   )
 }
