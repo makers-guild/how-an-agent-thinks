@@ -9,6 +9,22 @@
       content="Step through what an AI coding agent actually does: plan, act, observe, adjust."
     />
     <title>How an agent thinks</title>
+    <script>
+      // Set the theme before first paint (same logic as src/shell/theme.ts).
+      ;(function () {
+        var theme = null
+        try {
+          theme = localStorage.getItem('how-an-agent-thinks:theme')
+        } catch (e) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme =
+            window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
   </head>
   <body>
     <div id="root"></div>
