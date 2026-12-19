@@ -220,6 +220,7 @@ p {
 .whatif-toggle__tag {
   color: var(--color-reasoning);
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .whatif-banner {
@@ -331,37 +332,44 @@ p {
   bottom: 0;
   z-index: 1;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-2) var(--space-4);
+  /* Phones: [Previous][Play][Next] / position + speed / scrubber, to keep the sticky bar short. */
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
   margin: 0 calc(-1 * var(--space-4));
-  padding: var(--space-3) var(--space-4);
+  padding: var(--space-2) var(--space-4);
   border-top: 1px solid var(--border);
   background: var(--bg);
 }
 
 .controls__buttons {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--space-2);
+  display: contents;
 }
 
-.controls__play {
-  min-width: 6.5rem;
+.controls__buttons .button {
   justify-content: center;
+  padding-inline: var(--space-2);
 }
 
 .controls__position {
-  margin-left: auto;
+  grid-column: 1;
+  grid-row: 2;
+  align-self: center;
   font-variant-numeric: tabular-nums;
   color: var(--text-muted);
   white-space: nowrap;
 }
 
 .controls__speed {
+  grid-column: 2 / -1;
+  grid-row: 2;
+  justify-self: end;
   display: flex;
   align-items: center;
   gap: var(--space-1);
+}
+
+.controls__speed .button {
+  padding-inline: var(--space-2);
 }
 
 .controls__label {
@@ -405,28 +413,37 @@ p {
   .controls {
     grid-template-columns: auto auto;
     justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
     margin: 0;
+    padding: var(--space-3) var(--space-4);
     border: 1px solid var(--border);
     border-radius: var(--radius) var(--radius) 0 0;
   }
-}
 
-/* ---------- Stubs (deleted in Phase 2) ---------- */
+  .controls__buttons {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
 
-.stub-panel {
-  height: 100%;
-  overflow: auto;
-  padding: var(--space-3) var(--space-4);
-}
+  .controls__buttons .button {
+    padding-inline: var(--space-4);
+  }
 
-.stub-panel pre {
-  overflow-x: auto;
-  padding: var(--space-2);
-  background: var(--surface-code);
-  border-radius: var(--radius);
-  font-size: 0.8125rem;
-}
+  .controls__play {
+    min-width: 6.5rem;
+  }
 
-main > .stub-panel {
-  margin-top: var(--space-6);
+  .controls__position {
+    margin-left: var(--space-2);
+  }
+
+  .controls__speed {
+    grid-column: auto;
+    grid-row: auto;
+  }
+
+  .controls__speed .button {
+    padding-inline: var(--space-3);
+  }
 }

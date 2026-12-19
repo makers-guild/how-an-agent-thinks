@@ -1,6 +1,5 @@
 // [B] Owned by Track B. This is the only file that imports both halves (docs/CONTRACTS.md).
 import { useLayoutEffect, useRef, useState } from 'react'
-import { fixture } from './dev/fixture'
 import { availableBranches, findBranch, isAtLesson } from './engine/playback'
 import { usePlayback } from './engine/usePlayback'
 import { ControlsBar } from './shell/ControlsBar'
@@ -8,22 +7,17 @@ import { useKeyboardShortcuts } from './shell/keyboard'
 import { announcementFor } from './shell/labels'
 import { LiveRegion } from './shell/LiveRegion'
 import { LoopDiagram } from './shell/LoopDiagram'
-// Stand-ins until Alex's src/panels and src/sections land (Phase 2).
-import {
-  ChatbotVsAgent,
-  ContextMeter,
-  ConversationPanel,
-  ExplainerSections,
-  WorkspacePanel,
-} from './shell/StubPanels'
+import { ContextMeter, ConversationPanel, WorkspacePanel } from './panels'
+import { ChatbotVsAgent, ExplainerSections } from './sections'
 import { ThemeToggle } from './shell/ThemeToggle'
 import { stepIndexFromSearch } from './shell/url'
 import { WhatIfBanner } from './shell/WhatIfBanner'
 import { WhatIfLesson } from './shell/WhatIfLesson'
 import { WhatIfToggle } from './shell/WhatIfToggle'
+import { trace as story } from './trace/trace'
 import type { Trace } from './trace/types'
 
-export default function App({ trace = fixture }: { trace?: Trace }) {
+export default function App({ trace = story }: { trace?: Trace }) {
   const [initialIndex] = useState(() => stepIndexFromSearch(window.location.search, trace))
   const { state, view, dispatch } = usePlayback(trace, initialIndex)
   useKeyboardShortcuts(dispatch, { inBranch: view.inBranch, lastIndex: trace.steps.length - 1 })
@@ -88,9 +82,9 @@ export default function App({ trace = fixture }: { trace?: Trace }) {
           )}
 
           {atComparison ? (
-            <section className="comparison" aria-label="Chatbot vs agent">
+            <div className="comparison">
               <ChatbotVsAgent trace={trace} />
-            </section>
+            </div>
           ) : (
             <div className="panels">
               <section className="panel panel--conversation" aria-labelledby="panel-conversation">

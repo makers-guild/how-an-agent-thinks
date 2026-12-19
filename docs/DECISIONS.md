@@ -67,3 +67,11 @@ Delivery (B8):
 
 - **[A] `src/panels/index.ts` exports `ConversationPanel({ view })`, `WorkspacePanel({ view })` and `ContextMeter({ view, windowSize })`** per CONTRACTS.md §5, plus `Term` (§6). Each is a one-line wrapper (`Panels.tsx`); tested against Track B's real `reducePlayback`/`resolveView`.
 - **[A] Panels no longer render their own titles**, since the shell gives each panel a visible h2. The workspace's step title is now an h3 and its block labels ("Reasoning", "Tool call", "Result", "Change") are h4, so the heading outline reads h1 → h2 panel → h3 step → h4 block.
+
+## 2026-12-19 · Phase 2 (Track B)
+
+- **[B] `App.tsx` now uses Alex's panels (`src/panels`), sections (`src/sections`) and the real `trace`.** `src/shell/StubPanels.tsx` and its CSS are deleted. `App` still takes an optional `trace` prop, so tests can pass a different one.
+- **[B] App integration tests run on the real trace:** all 19 main steps and both branches (W1 8 steps, W2 2 steps), for the loop-diagram stage check and every enter/exit path.
+- **[B] The comparison wrapper is a plain `div`.** `ChatbotVsAgent` already renders its own labelled `<section>`, so the shell's extra region duplicated it.
+- **[B] New test: Esc on an open `<Term>` closes the definition and stays in the branch;** the next Esc leaves the branch. Confirms `<Term>`'s `stopPropagation` and the shell's `window` listener work together.
+- **[B] Phone controls made compact:** below 60rem the sticky bar is three rows (Previous / Play / Next, then step count and speed, then the scrubber) instead of four, about 135px rather than 190px on a 360 × 740 screen. Checked with headless Chrome in a 360px iframe, because Chrome clamps headless windows to about 500px wide.
