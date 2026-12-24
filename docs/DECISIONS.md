@@ -75,3 +75,14 @@ Delivery (B8):
 - **[B] The comparison wrapper is a plain `div`.** `ChatbotVsAgent` already renders its own labelled `<section>`, so the shell's extra region duplicated it.
 - **[B] New test: Esc on an open `<Term>` closes the definition and stays in the branch;** the next Esc leaves the branch. Confirms `<Term>`'s `stopPropagation` and the shell's `window` listener work together.
 - **[B] Phone controls made compact:** below 60rem the sticky bar is three rows (Previous / Play / Next, then step count and speed, then the scrubber) instead of four, about 135px rather than 190px on a 360 × 740 screen. Checked with headless Chrome in a 360px iframe, because Chrome clamps headless windows to about 500px wide.
+
+## 2026-12-24 · Phase 3 (Track B)
+
+- **[B] Diff colours fixed for AA, not just toned down.** The old dark diff backgrounds failed AA for syntax-coloured code (purple keywords on `#14532d` were 3.35:1), and light orange numbers on `#fee2e2` were 4.11:1. New values: light `--diff-add-bg: #e6f9ec`, `--diff-del-bg: #fdecec`; dark `--diff-add-bg: #1a3326`, `--diff-del-bg: #3b1d1d`. Every pairing is now 4.8:1 or better.
+- **[B] Light `--color-tool-call` darkened from #b45309 to #a34a08** so orange code stays AA on the red diff tint (5.19:1) and on every surface. It still reads as the same orange.
+- **[B] The contrast test now also checks diff backgrounds** against every colour drawn on them: `--text`, `--text-muted`, and the reasoning, tool-call and tool-result colours used for syntax.
+- **[B] Loop diagram capped at 24rem (was 30rem):** about 213px tall instead of about 267px on desktop, so the panels sit higher.
+- **[B] The "Speed" label is visually hidden below 60rem.** At two-digit steps it crowded "Step 16 of 19" on a 360px screen. It still names the speed group for screen readers.
+- **[B] 360 × 740 check:** a headless Chrome sweep in a true 360px iframe covered all 19 main steps, all 10 branch steps, both returns to the anchor and the comparison (32 states). No horizontal overflow or element past the edge; the sticky controls are 145px (20% of the screen).
+- **[B] Motion check:** every animation in both tracks uses `var(--motion-duration)` or is switched off under `prefers-reduced-motion`, as is the conversation auto-scroll. The "dimmed panels" seen in a Phase 2 screenshot were the 200ms card fade-in caught mid-way; with reduced motion forced, every panel renders fully opaque.
+- **[B] Lighthouse accessibility: 100** (target 95+). Lighthouse 13.9.1 via `npx`, against the production build served by `vite preview`: step 1 with the mobile and desktop presets, and step 9 (diff and What-if toggle) in light and dark. No failing audits. Lighthouse checks only the page as loaded, so the 360px sweep and the App tests cover the other states. Lighthouse was not added to `package.json`.
