@@ -36,6 +36,13 @@ const foregrounds = [
   'text-muted',
 ]
 const backgrounds = ['bg', 'surface', 'surface-code']
+const diffForegrounds = [
+  'text',
+  'text-muted',
+  'color-reasoning',
+  'color-tool-call',
+  'color-tool-result',
+]
 
 describe.each([
   ['light', light],
@@ -44,6 +51,13 @@ describe.each([
   it.each(foregrounds)('--%s is AA readable on every surface', (fg) => {
     for (const bg of backgrounds) {
       expect(theme[fg], `--${fg}`).toBeDefined()
+      expect(contrast(theme[fg], theme[bg]), `--${fg} on --${bg}`).toBeGreaterThanOrEqual(4.5)
+    }
+  })
+
+  // Diff lines carry code: plain and muted text plus syntax colours (keywords, strings, numbers).
+  it.each(['diff-add-bg', 'diff-del-bg'])('code on --%s is AA readable', (bg) => {
+    for (const fg of diffForegrounds) {
       expect(contrast(theme[fg], theme[bg]), `--${fg} on --${bg}`).toBeGreaterThanOrEqual(4.5)
     }
   })

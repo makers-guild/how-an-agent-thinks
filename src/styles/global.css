@@ -153,7 +153,8 @@ p {
 .loop-diagram {
   margin: 0 auto;
   width: 100%;
-  max-width: 30rem;
+  /* About 213px tall at full size: enough to read, without pushing the panels below the fold. */
+  max-width: 24rem;
 }
 
 .loop-diagram__svg {
@@ -376,6 +377,19 @@ p {
   margin-right: var(--space-1);
   font-size: 0.875rem;
   color: var(--text-muted);
+}
+
+/* Narrow screens: the "Speed" label crowds the step count, so hide it visually.
+   It still names the speed group for screen readers (aria-labelledby). */
+@media (max-width: 59.99rem) {
+  .controls__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
 }
 
 .controls__scrubber {

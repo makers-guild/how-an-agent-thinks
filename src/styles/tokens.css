@@ -9,7 +9,7 @@
   /* The four story colours: same meaning everywhere */
   --color-user: #2563eb;
   --color-reasoning: #7c3aed;
-  --color-tool-call: #b45309;
+  --color-tool-call: #a34a08;
   --color-tool-result: #047857;
 
   /* Context-meter-only categories */
@@ -24,8 +24,8 @@
   --text: #1c1917;
   --text-muted: #57534e;
   --border: #e7e5e4;
-  --diff-add-bg: #dcfce7;
-  --diff-del-bg: #fee2e2;
+  --diff-add-bg: #e6f9ec;
+  --diff-del-bg: #fdecec;
 
   /* Type and motion */
   --font-body: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
@@ -60,8 +60,8 @@
   --text: #f5f5f4;
   --text-muted: #a8a29e;
   --border: #3a3631;
-  --diff-add-bg: #14532d;
-  --diff-del-bg: #7f1d1d;
+  --diff-add-bg: #1a3326;
+  --diff-del-bg: #3b1d1d;
 }
 
 @media (prefers-reduced-motion: reduce) {
